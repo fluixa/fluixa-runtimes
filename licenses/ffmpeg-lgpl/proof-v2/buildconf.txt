@@ -1,0 +1,24 @@
+
+  configuration:
+    --prefix=/tmp/ff-lgpl-baseline/stage
+    --extra-version=fluixa-lgpl
+    --disable-gpl
+    --disable-nonfree
+    --disable-doc
+    --disable-debug
+    --disable-ffplay
+    --disable-autodetect
+    --disable-network
+    --disable-x86asm
+    --enable-static
+    --disable-shared
+    --enable-zlib
+    --enable-videotoolbox
+    --enable-libwebp
+    --enable-libfreetype
+    --enable-libharfbuzz
+    --pkg-config-flags=--static
+    --extra-cflags=-I/tmp/ff-lgpl-baseline/deps/include
+    --extra-ldflags=-L/tmp/ff-lgpl-baseline/deps/lib
+
+Exiting with exit code 0

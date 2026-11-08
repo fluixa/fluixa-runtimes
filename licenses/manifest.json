@@ -1,123 +1,125 @@
 {
-  "spec_version": 1,
-  "updated": "2026-11-05",
-  "note": " fluixa-runtimes 分发资源的合规清单。全部哈希为实测值；review_items 非空即整体状态为 LEGAL_REVIEW_REQUIRED（见 licenses/README.md 状态机）。",
-  "resources": [
+ "spec_version": 1,
+ "updated": "2026-11-07",
+ "note": " fluixa-runtimes 分发资源的合规清单。全部哈希为实测值；review_items 非空即整体状态为 LEGAL_REVIEW_REQUIRED（见 licenses/README.md 状态机）。",
+ "resources": [
+  {
+   "id": "ffmpeg-lgpl",
+   "class": "runtime",
+   "distributed_as": "artifacts/ffmpeg/20261107-g9f9b9548583-lgpl/ffmpeg-20261107-g9f9b9548583-lgpl-x86_64-apple-darwin.tar.gz",
+   "distributed_note": "Baseline v2 (2026-11-07): capability baseline upgrade — adds freetype+harfbuzz (drawtext/timestamp). v1 (128263-g9f9b9548583-lgpl) superseded, history in SOURCE.md",
+   "upstream": "https://ffmpeg.org — source commit 9f9b9548583ff7fbd633a5e6debe057d391f162c (Fluixa self-built)",
+   "version": "20261107-g9f9b9548583-lgpl",
+   "sha256": "f55c6e7089ebbd8fca5915fd8af612046c281211ed252623b6c911b2f88d14d8",
+   "spdx": "LGPL-2.1-or-later",
+   "copyright": "Copyright (c) 2000-2026 the FFmpeg developers",
+   "license_text": "licenses/ffmpeg-lgpl/LICENSE-LGPL-2.1.txt",
+   "build_params": "licenses/ffmpeg-lgpl/BUILD_CONFIG.txt",
+   "source_artifacts": [
     {
-      "id": "ffmpeg-lgpl",
-      "class": "runtime",
-      "distributed_as": "artifacts/ffmpeg/128263-g9f9b9548583-lgpl/ffmpeg-128263-g9f9b9548583-lgpl-x86_64-apple-darwin.tar.gz",
-      "distributed_note": "Task H LGPL-only build; catalog 'ffmpeg' kind now points here",
-      "upstream": "https://ffmpeg.org — source commit 9f9b9548583ff7fbd633a5e6debe057d391f162c (Fluixa self-built)",
-      "version": "128263-g9f9b9548583-lgpl",
-      "sha256": "d64d3ead85c39004e4a075510d5b09c0a669d6be60ee95ffdee28af19a97d06e",
-      "spdx": "LGPL-2.1-or-later",
-      "copyright": "Copyright (c) 2000-2026 the FFmpeg developers",
-      "license_text": "licenses/ffmpeg-lgpl/LICENSE-LGPL-2.1.txt",
-      "build_params": "licenses/ffmpeg-lgpl/BUILD_CONFIG.txt",
-      "source_artifacts": [
-        {
-          "path": "licenses/ffmpeg-lgpl/FFmpeg-9f9b9548583.tar.gz",
-          "sha256": "b904aab9749880027c68bded28849b93fcb0b04bcba032039ec874a4cee34184",
-          "origin": "FFmpeg source (shared with GPL build, same commit)"
-        },
-        {
-          "path": "licenses/ffmpeg-lgpl/libwebp-1.6.0.tar.gz",
-          "sha256": "e4ab7009bf0629fd11982d4c2aa83964cf244cffba7347ecd39019a9e38c4564",
-          "origin": "libwebp 1.6.0 static-linked source"
-        }
-      ],
-      "source_match": {
-        "method": "built from the same archived commit as the GPL build; version string 8.0.git-fluixa-lgpl",
-        "verified": "2026-11-05"
-      },
-      "deps_notes": [
-        "LGPL-only: --disable-gpl --disable-nonfree --disable-autodetect; GPL libs ALL ABSENT (reverse proof in licenses/ffmpeg-lgpl/proof/)",
-        "3rd-party deps: zlib (system), VideoToolbox (system framework), libwebp 1.6.0 (BSD-3, archived) — details in licenses/ffmpeg-lgpl/THIRD_PARTY_LICENSES.md"
-      ],
-      "review_items": [
-        "H.264/HEVC decode + system VideoToolbox encode patent model (PATENT-NOTES)",
-        "GPL architectural isolation confirmation",
-        "codesign+notarization before publish",
-        "Release tag not yet created (publish by owner)"
-      ],
-      "docs": [
-        "licenses/ffmpeg-lgpl/SOURCE.md",
-        "licenses/ffmpeg-lgpl/THIRD_PARTY_LICENSES.md",
-        "licenses/ffmpeg-lgpl/PATENT-NOTES.md",
-        "licenses/ffmpeg-lgpl/manifest.json"
-      ]
+     "path": "licenses/ffmpeg-lgpl/FFmpeg-9f9b9548583.tar.gz",
+     "sha256": "b904aab9749880027c68bded28849b93fcb0b04bcba032039ec874a4cee34184",
+     "origin": "FFmpeg source (shared with GPL build, same commit)"
     },
     {
-      "id": "python",
-      "class": "runtime",
-      "distributed_as": "artifacts/python/3.11.10/cpython-3.11.10+20241016-x86_64-apple-darwin-install_only_stripped.tar.gz",
-      "upstream": "https://github.com/astral-sh/python-build-standalone (release 20241016) — source: https://github.com/python/cpython",
-      "version": "3.11.10",
-      "sha256": "575b49a7aa64e97b06de605b7e947033bf2310b5bc5f9aedb9859d4745033d91",
-      "spdx": "PSF-2.0",
-      "copyright": "Python Software Foundation (see LICENSE-PSF-2.0.txt history section)",
-      "license_text": "licenses/python/LICENSE-PSF-2.0.txt",
-      "build_params": null,
-      "source_artifacts": [],
-      "source_match": null,
-      "deps_notes": [
-        "license text taken from the CPython v3.11.10 tag (version-exact)",
-        "distribution bundles third-party components (OpenSSL, libffi, expat, SQLite, xz, mpdecimal, ...)"
-      ],
-      "review_items": [
-        "per-component SPDX inventory of the python-build-standalone distribution"
-      ],
-      "docs": [
-        "licenses/python/SOURCE.md"
-      ]
-    },
-    {
-      "id": "yt-dlp",
-      "class": "media-tools",
-      "distributed_as": "assets/yt-dlp-zipimport",
-      "upstream": "https://github.com/yt-dlp/yt-dlp",
-      "version": "2026.08.19",
-      "sha256": "1fa6733c37ea6fb51c99ad8fe785e7b7e5f3246c9b980230329d4fb72ed8d4d6",
-      "spdx": "Unlicense",
-      "copyright": null,
-      "copyright_note": "Unlicense asserts no copyright (software dedicated to the public domain)",
-      "license_text": "licenses/yt-dlp/LICENSE-Unlicense.txt",
-      "build_params": null,
-      "source_artifacts": [],
-      "source_match": null,
-      "deps_notes": [
-        "zipimport zipapp (platform-independent), packaged by Fluixa from yt-dlp source",
-        "three-way SHA-256 match verified 2026-11-04: repo asset == extension bundled copy == installed runtime-store copy"
-      ],
-      "review_items": [
-        "optional yt-dlp dependencies actually bundled into the zipapp not audited (brotli/mutagen/pycryptodomex/websockets/certifi ...)",
-        "upstream 2026.08.19 source tarball not yet archived locally"
-      ],
-      "docs": [
-        "licenses/yt-dlp/SOURCE.md"
-      ]
-    },
-    {
-      "id": "cacert",
-      "class": "shared-assets",
-      "distributed_as": "assets/cacert.pem",
-      "upstream": "https://github.com/certifi/python-certifi (certifi 2026.7.22) — content: Mozilla CA Root Certificates",
-      "version": "certifi-2026.7.22",
-      "sha256": "9cc2a774b5198dcff14d9be1e66091f538975d867ce029a96bce15a55dfd730f",
-      "spdx": "MPL-2.0",
-      "copyright": "Mozilla contributors / certifi project (see certifi-LICENSE-notice.txt)",
-      "license_text": "licenses/cacert/LICENSE-MPL-2.0.txt",
-      "build_params": null,
-      "source_artifacts": [],
-      "source_match": null,
-      "deps_notes": [
-        "CA bundle rotates with upstream updates: any byte change MUST be accompanied by a manifest update (script enforces)"
-      ],
-      "review_items": [],
-      "docs": [
-        "licenses/cacert/SOURCE.md"
-      ]
+     "path": "licenses/ffmpeg-lgpl/libwebp-1.6.0.tar.gz",
+     "sha256": "e4ab7009bf0629fd11982d4c2aa83964cf244cffba7347ecd39019a9e38c4564",
+     "origin": "libwebp 1.6.0 static-linked source"
     }
-  ]
+   ],
+   "source_match": {
+    "method": "same archived commit 9f9b9548583 as v1; version string 8.0.git-fluixa-lgpl; capability delta = +libfreetype(FTL) +libharfbuzz(Old MIT), both LGPL-compatible",
+    "verified": "2026-11-07"
+   },
+   "deps_notes": [
+    "LGPL-only: --disable-gpl --disable-nonfree --disable-autodetect; GPL libs ALL ABSENT (reverse proof in licenses/ffmpeg-lgpl/proof-v2/)",
+    "3rd-party deps: zlib (system), VideoToolbox (system framework), libwebp 1.6.0 (BSD-3), freetype 2.13.3 (FTL — BSD-style), harfbuzz 15.1.0 (Old MIT) — all archived in licenses/ffmpeg-lgpl/"
+   ],
+   "review_items": [
+    "H.264/HEVC decode + system VideoToolbox encode patent model (PATENT-NOTES)",
+    "GPL architectural isolation confirmation (v2 re-run: proof-v2/)",
+    "codesign+notarization before publish",
+    "Release tag not yet created (publish by owner)",
+    "freetype FTL + harfbuzz Old MIT license review recorded in THIRD_PARTY_LICENSES.md (2026-11-07)"
+   ],
+   "docs": [
+    "licenses/ffmpeg-lgpl/SOURCE.md",
+    "licenses/ffmpeg-lgpl/THIRD_PARTY_LICENSES.md",
+    "licenses/ffmpeg-lgpl/PATENT-NOTES.md",
+    "licenses/ffmpeg-lgpl/manifest.json",
+    "licenses/ffmpeg-lgpl/proof-v2/"
+   ]
+  },
+  {
+   "id": "python",
+   "class": "runtime",
+   "distributed_as": "artifacts/python/3.11.10/cpython-3.11.10+20241016-x86_64-apple-darwin-install_only_stripped.tar.gz",
+   "upstream": "https://github.com/astral-sh/python-build-standalone (release 20241016) — source: https://github.com/python/cpython",
+   "version": "3.11.10",
+   "sha256": "575b49a7aa64e97b06de605b7e947033bf2310b5bc5f9aedb9859d4745033d91",
+   "spdx": "PSF-2.0",
+   "copyright": "Python Software Foundation (see LICENSE-PSF-2.0.txt history section)",
+   "license_text": "licenses/python/LICENSE-PSF-2.0.txt",
+   "build_params": null,
+   "source_artifacts": [],
+   "source_match": null,
+   "deps_notes": [
+    "license text taken from the CPython v3.11.10 tag (version-exact)",
+    "distribution bundles third-party components (OpenSSL, libffi, expat, SQLite, xz, mpdecimal, ...)"
+   ],
+   "review_items": [
+    "per-component SPDX inventory of the python-build-standalone distribution"
+   ],
+   "docs": [
+    "licenses/python/SOURCE.md"
+   ]
+  },
+  {
+   "id": "yt-dlp",
+   "class": "media-tools",
+   "distributed_as": "assets/yt-dlp-zipimport",
+   "upstream": "https://github.com/yt-dlp/yt-dlp",
+   "version": "2026.08.19",
+   "sha256": "1fa6733c37ea6fb51c99ad8fe785e7b7e5f3246c9b980230329d4fb72ed8d4d6",
+   "spdx": "Unlicense",
+   "copyright": null,
+   "copyright_note": "Unlicense asserts no copyright (software dedicated to the public domain)",
+   "license_text": "licenses/yt-dlp/LICENSE-Unlicense.txt",
+   "build_params": null,
+   "source_artifacts": [],
+   "source_match": null,
+   "deps_notes": [
+    "zipimport zipapp (platform-independent), packaged by Fluixa from yt-dlp source",
+    "three-way SHA-256 match verified 2026-11-04: repo asset == extension bundled copy == installed runtime-store copy"
+   ],
+   "review_items": [
+    "optional yt-dlp dependencies actually bundled into the zipapp not audited (brotli/mutagen/pycryptodomex/websockets/certifi ...)",
+    "upstream 2026.08.19 source tarball not yet archived locally"
+   ],
+   "docs": [
+    "licenses/yt-dlp/SOURCE.md"
+   ]
+  },
+  {
+   "id": "cacert",
+   "class": "shared-assets",
+   "distributed_as": "assets/cacert.pem",
+   "upstream": "https://github.com/certifi/python-certifi (certifi 2026.7.22) — content: Mozilla CA Root Certificates",
+   "version": "certifi-2026.7.22",
+   "sha256": "9cc2a774b5198dcff14d9be1e66091f538975d867ce029a96bce15a55dfd730f",
+   "spdx": "MPL-2.0",
+   "copyright": "Mozilla contributors / certifi project (see certifi-LICENSE-notice.txt)",
+   "license_text": "licenses/cacert/LICENSE-MPL-2.0.txt",
+   "build_params": null,
+   "source_artifacts": [],
+   "source_match": null,
+   "deps_notes": [
+    "CA bundle rotates with upstream updates: any byte change MUST be accompanied by a manifest update (script enforces)"
+   ],
+   "review_items": [],
+   "docs": [
+    "licenses/cacert/SOURCE.md"
+   ]
+  }
+ ]
 }

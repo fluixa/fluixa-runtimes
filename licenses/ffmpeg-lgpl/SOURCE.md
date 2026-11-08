@@ -68,3 +68,41 @@ LGPL 许可覆盖。构建环境无 nasm → `--disable-x86asm`（纯 C，无性
   （见 fluixa work-log 遗留风险节）。
 - Runtime Store 中已安装的历史 GPL 实例（如有）不被本清理触碰；
   catalog 现仅指向 LGPL-only 版本。
+
+---
+
+# Baseline v2（2026-11-07）— 能力基线升级：+ freetype + harfbuzz
+
+> 本次不是"让 timestamp 工作"的临时补丁，而是 LGPL Runtime Capability
+> Baseline 升级：一次性审计并补齐录制增强/后处理/文件管理/标注/AI/扩展
+> 所需且许可证兼容的能力。LGPL-only 硬边界不变。
+
+## 分发产物
+
+| 项 | 值 |
+| --- | --- |
+| 版本号（catalog） | `20261107-g9f9b9548583-lgpl`（命名遵循 `<id>-<commit>-lgpl` 规则；日期前缀标识自建 capability 基线代次） |
+| 归档 | `artifacts/ffmpeg/20261107-g9f9b9548583-lgpl/ffmpeg-20261107-g9f9b9548583-lgpl-x86_64-apple-darwin.tar.gz` |
+| 归档 SHA-256 | `f55c6e7089ebbd8fca5915fd8af612046c281211ed252623b6c911b2f88d14d8` |
+| 归档大小 | 23,937,682 字节 |
+| 版本串 | `8.0.git-fluixa-lgpl`（身份标记不变） |
+| 构建 | `scripts/runtimes/ffmpeg-lgpl-build.sh`（可重复脚本，源码 sha256 前置校验） |
+| 配置增量 | 相对 v1 仅新增 `--enable-libfreetype --enable-libharfbuzz`；`--disable-gpl --disable-nonfree --disable-autodetect` 不变 |
+| License 判定 | `License: LGPL version 2.1 or later`（configure 原文） |
+
+## 新增第三方依赖（审计记录见 THIRD_PARTY_LICENSES.md Baseline v2 节）
+
+| 依赖 | 版本 | 许可证 | 来源 | SHA-256 |
+| --- | --- | --- | --- | --- |
+| freetype | 2.13.3 | FTL（BSD 风格；分发取 FTL） | download.savannah.gnu.org（与 SourceForge 双源哈希一致） | `5c3a8e78f7b24c20b25b54ee575d6daa40007a5f4eea2845861c3409b3021747` |
+| harfbuzz | 15.1.0 | Old MIT | GitHub 官方 release asset | `0fc7c565443a5f4be7da65ac5ee5bd737d9b158dc908708b7689a0a5796b0c8d` |
+
+技术要点：FFmpeg 8.x `drawtext_filter_deps="libfreetype libharfbuzz"`——
+harfbuzz 必须以 `HB_HAVE_FREETYPE=ON` 构建（`hb-ft.h` 仅在此开关下安装）。
+
+## 逆向证明 v2（proof-v2/）
+
+version/buildconf/filters/encoders/decoders/muxers/demuxers/protocols 全量
+存档；functional 全套 PASS（ffprobe / trim copy / GIF palette / PNG / JPEG /
+WebP / HEVC VT / concat / **drawtext 时间戳 + 中英混排**）；
+`-c:v libx264` → `Unknown encoder`（显式失败）。

@@ -42,3 +42,40 @@ ffmpeg version 8.0.git-fluixa-lgpl Copyright (c) 2000-2026 the FFmpeg developers
     --extra-ldflags=-L/tmp/ff-lgpl/deps/lib
 
 Exiting with exit code 0
+
+
+============================================================================
+BASELINE v2 (2026-11-07) — capability baseline upgrade: + freetype + harfbuzz
+============================================================================
+构建脚本（可重复）: scripts/runtimes/ffmpeg-lgpl-build.sh
+产物: artifacts/ffmpeg/20261107-g9f9b9548583-lgpl/ffmpeg-20261107-g9f9b9548583-lgpl-x86_64-apple-darwin.tar.gz
+ffmpeg configuration（-buildconf 与 configure 输出逐字一致）:
+    --prefix=/tmp/ff-lgpl-baseline/stage
+    --extra-version=fluixa-lgpl
+    --disable-gpl
+    --disable-nonfree
+    --disable-doc
+    --disable-debug
+    --disable-ffplay
+    --disable-autodetect
+    --disable-network
+    --disable-x86asm
+    --enable-static
+    --disable-shared
+    --enable-zlib
+    --enable-videotoolbox
+    --enable-libwebp
+    --enable-libfreetype
+    --enable-libharfbuzz
+    --pkg-config-flags=--static
+    --extra-cflags=-I/tmp/ff-lgpl-baseline/deps/include
+    --extra-ldflags=-L/tmp/ff-lgpl-baseline/deps/lib
+新增第三方依赖（均静态链入）:
+    freetype 2.13.3 (FTL)   — cmake: FT_DISABLE_ZLIB/BZIP2/PNG/HARFBUZZ/BROTLI=TRUE
+    harfbuzz 15.1.0 (Old MIT) — cmake: HB_BUILD_TESTS/UTILS=OFF,
+        HB_HAVE_GLIB/ICU/CORETEXT/GOBJECT=OFF, HB_HAVE_FREETYPE=ON
+        （FFmpeg 8.x: drawtext_filter_deps="libfreetype libharfbuzz"，hb-ft.h
+          仅在 HB_HAVE_FREETYPE=ON 时安装）
+License 判定: License: LGPL version 2.1 or later
+逆向证明: proof-v2/（version/buildconf/filters/encoders/decoders/muxers/
+demuxers/protocols + functional 全套 + libx264 显式失败验证）

@@ -44,3 +44,16 @@
 - **系统组件**：无再分发义务（随 OS）。
 - **不要声称**：本清单为材料齐备证明，不等于法律审查通过（`LEGAL_REVIEW_REQUIRED`
   事项见 PATENT-NOTES.md 与 fluixa docs/legal/）。
+
+
+## Baseline v2 新增（2026-11-07）
+
+| 依赖 | 版本 | 许可证 | 许可兼容性 | 静态链接 | 来源归档 | 义务 |
+| --- | --- | --- | --- | --- | --- | --- |
+| freetype | 2.13.3 | FTL（FreeType License，BSD 风格；双许可 FTL/GPLv2，分发取 FTL） | ✅ LGPL 兼容；不触发 GPL（FTL 含具名保留条款：不得用 FreeType/FTL 名义背书宣传） | 是 | licenses/ffmpeg-lgpl/freetype-2.13.3.tar.gz（sha256 5c3a8e78…，Savannah+SourceForge 双源一致） | 随分发提供 FTL 文本（FTL-freetype.txt）；NOTICE 需求：FTL 第 6 条——若分发含版权/署名声明位置，需保留 credit（归档内已含原始文本） |
+| harfbuzz | 15.1.0 | Old MIT（harfbuzz 主许可） | ✅ LGPL 兼容 | 是 | licenses/ffmpeg-lgpl/harfbuzz-15.1.0.tar.xz（sha256 0fc7c565…，GitHub 官方 release asset） | 随分发提供 COPYING（COPYING-harfbuzz.txt） |
+
+选型说明：
+- drawtext 在 FFmpeg 8.x 的依赖声明为 `drawtext_filter_deps="libfreetype libharfbuzz"`（configure:4165），二者缺一不可。
+- freetype 的 zlib/png/bzip2/brotli/harfbuzz 内部集成全部关闭（FT_DISABLE_*），harfbuzz 的 glib/icu/coretext/gobject 全关——最小依赖面。
+- 未引入 fontconfig：drawtext 使用显式 `fontfile=`（录制增强时间戳为纯 ASCII，系统字体即可），避免 fontconfig/expat 依赖扩散。

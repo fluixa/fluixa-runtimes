@@ -1,0 +1,4 @@
+[vost#0:0 @ 0x7fafac205600] Unknown encoder 'libx264'
+[vost#0:0 @ 0x7fafac205600] Error selecting an encoder
+Error opening output file /tmp/ff-lgpl-baseline/out/functional/x264.mp4.
+Error opening output files: Encoder not found
