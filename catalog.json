@@ -34,6 +34,81 @@
         "ffmpeg": "ffmpeg/bin/ffmpeg",
         "ffprobe": "ffmpeg/bin/ffprobe"
       }
+    },
+    {
+      "kind": "pdfium",
+      "version": "chromium-8206",
+      "platform": "darwin",
+      "arch": "aarch64",
+      "size": 3687844,
+      "sha256": "8d74c104dca4cbdac94a1d8ee3cc90411bc36890abbe7df0a28daf5f71a8025a",
+      "urls": [
+        "https://github.com/fluixa/fluixa-runtimes/releases/download/pdfium-chromium-8206/pdfium-chromium-8206-aarch64-darwin.tar.gz",
+        "https://gitee.com/fluixa/fluixa-runtimes/releases/download/pdfium-chromium-8206/pdfium-chromium-8206-aarch64-darwin.tar.gz"
+      ],
+      "entrypoints": {
+        "library": "pdfium/lib/libpdfium.dylib"
+      }
+    },
+    {
+      "kind": "pdfium",
+      "version": "chromium-8206",
+      "platform": "darwin",
+      "arch": "x86_64",
+      "size": 3928279,
+      "sha256": "0960656d0315d601fb971fe79d351fb28f936d0bb195e38e832b587b28ea180c",
+      "urls": [
+        "https://github.com/fluixa/fluixa-runtimes/releases/download/pdfium-chromium-8206/pdfium-chromium-8206-x86_64-darwin.tar.gz",
+        "https://gitee.com/fluixa/fluixa-runtimes/releases/download/pdfium-chromium-8206/pdfium-chromium-8206-x86_64-darwin.tar.gz"
+      ],
+      "entrypoints": {
+        "library": "pdfium/lib/libpdfium.dylib"
+      }
+    },
+    {
+      "kind": "pdfium",
+      "version": "chromium-8206",
+      "platform": "windows",
+      "arch": "x86_64",
+      "size": 4017630,
+      "sha256": "41cd3ea26b13cbaaed9ba3b6e95a5265bf39bd77ad7026195a4b15bec1fb7dd0",
+      "urls": [
+        "https://github.com/fluixa/fluixa-runtimes/releases/download/pdfium-chromium-8206/pdfium-chromium-8206-x86_64-windows.tar.gz",
+        "https://gitee.com/fluixa/fluixa-runtimes/releases/download/pdfium-chromium-8206/pdfium-chromium-8206-x86_64-windows.tar.gz"
+      ],
+      "entrypoints": {
+        "library": "pdfium/bin/pdfium.dll"
+      }
+    },
+    {
+      "kind": "pdfium",
+      "version": "chromium-8206",
+      "platform": "linux",
+      "arch": "x86_64",
+      "size": 3938192,
+      "sha256": "8feb4a12515e57fe6f5502d2f31fa96bbd9f5c80bd99fff61e867fbd7bc9a674",
+      "urls": [
+        "https://github.com/fluixa/fluixa-runtimes/releases/download/pdfium-chromium-8206/pdfium-chromium-8206-x86_64-linux.tar.gz",
+        "https://gitee.com/fluixa/fluixa-runtimes/releases/download/pdfium-chromium-8206/pdfium-chromium-8206-x86_64-linux.tar.gz"
+      ],
+      "entrypoints": {
+        "library": "pdfium/lib/libpdfium.so"
+      }
+    },
+    {
+      "kind": "pdfium",
+      "version": "chromium-8206",
+      "platform": "linux",
+      "arch": "aarch64",
+      "size": 3793551,
+      "sha256": "639047dcca34d86780bacb476d3e8f2163c3bed01a89b63671f994df69e296fd",
+      "urls": [
+        "https://github.com/fluixa/fluixa-runtimes/releases/download/pdfium-chromium-8206/pdfium-chromium-8206-aarch64-linux.tar.gz",
+        "https://gitee.com/fluixa/fluixa-runtimes/releases/download/pdfium-chromium-8206/pdfium-chromium-8206-aarch64-linux.tar.gz"
+      ],
+      "entrypoints": {
+        "library": "pdfium/lib/libpdfium.so"
+      }
     }
   ]
 }

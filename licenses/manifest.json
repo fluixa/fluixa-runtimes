@@ -1,6 +1,6 @@
 {
  "spec_version": 1,
- "updated": "2026-11-07",
+ "updated": "2026-12-15",
  "note": " fluixa-runtimes 分发资源的合规清单。全部哈希为实测值；review_items 非空即整体状态为 LEGAL_REVIEW_REQUIRED（见 licenses/README.md 状态机）。",
  "resources": [
   {
@@ -119,6 +119,40 @@
    "review_items": [],
    "docs": [
     "licenses/cacert/SOURCE.md"
+   ]
+  },
+  {
+   "id": "pdfium",
+   "class": "runtime",
+   "distributed_as": "artifacts/pdfium/chromium-8206/pdfium-chromium-8206-aarch64-darwin.tar.gz (and 4 other platforms)",
+   "upstream": "https://pdfium.googlesource.com/pdfium/ (chromium/8206) — pre-built by https://github.com/bblanchon/pdfium-binaries",
+   "version": "chromium-8206",
+   "sha256": "multiple (per-platform, see catalog.json)",
+   "spdx": "BSD-3-Clause AND Apache-2.0",
+   "copyright": "Copyright 2014 The PDFium Authors (Google); pre-built distribution Copyright (c) Benoit Blanchon (MIT)",
+   "license_text": "licenses/pdfium/LICENSE-pdfium-BSD3-Apache2.txt",
+   "build_params": "licenses/pdfium/BUILD_CONFIG.txt",
+   "source_artifacts": [],
+   "source_match": {
+    "method": "pre-built binary from bblanchon/pdfium-binaries release chromium/8206; all five platforms use same PDFium revision",
+    "verified": "2026-12-15"
+   },
+   "deps_notes": [
+    "Static binary: all third-party deps statically linked (abseil, freetype, harfbuzz, ICU, lcms, libjpeg-turbo, libopenjpeg, libpng, zlib, etc.)",
+    "No external runtime shared library dependencies beyond platform system libraries",
+    "pdf_enable_v8=false, pdf_enable_xfa=false, pdf_is_standalone=true",
+    "Third-party license texts included in artifact under pdfium/licenses/ and archived in licenses/pdfium/third-party/"
+   ],
+   "review_items": [
+    "Release tag not yet created (publish by owner)"
+   ],
+   "docs": [
+    "licenses/pdfium/SOURCE.md",
+    "licenses/pdfium/THIRD_PARTY_LICENSES.md",
+    "licenses/pdfium/BUILD_CONFIG.txt",
+    "licenses/pdfium/LICENSE-bblanchon-MIT.txt",
+    "licenses/pdfium/LICENSE-pdfium-BSD3-Apache2.txt",
+    "licenses/pdfium/third-party/"
    ]
   }
  ]

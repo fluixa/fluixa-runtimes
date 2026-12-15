@@ -9,6 +9,7 @@
 # class, see scripts/lib/release_assets.sh):
 #   python-<version>   python runtime artifact only
 #   ffmpeg-<version>   ffmpeg + ffprobe artifact only
+#   pdfium-<version>   pdfium shared library only
 #   shared-assets      cacert.pem only
 #   media-tools        yt-dlp-zipimport only
 #

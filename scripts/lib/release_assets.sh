@@ -4,6 +4,7 @@
 # A Release must contain ONLY the assets of its own class:
 #   python-<version>   → artifacts/python/<version>/*   (runtime artifact)
 #   ffmpeg-<version>   → artifacts/ffmpeg/<version>/*   (ffmpeg+ffprobe pair)
+#   pdfium-<version>   → artifacts/pdfium/<version>/*   (pdfium shared library)
 #   shared-assets      → assets/cacert.pem              (CA bundle only)
 #   media-tools        → assets/yt-dlp-zipimport        (media tool only)
 #
@@ -23,7 +24,7 @@ collect_release_assets() {
     local files=""
 
     case "$kind" in
-        python|ffmpeg)
+        python|ffmpeg|pdfium)
             local entries
             entries="$(python3 -c "
 import json
